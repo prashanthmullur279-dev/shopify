@@ -18,13 +18,9 @@ const Header = props => {
         const {cartList} = value
         const cartItemsCount = cartList.length
 
-        return (
-          <>
-            {cartItemsCount > 0 ? (
-              <span className="cart-count-badge">{cartList.length}</span>
-            ) : null}
-          </>
-        )
+        return cartItemsCount > 0 ? (
+          <span className="cart-count-badge">{cartItemsCount}</span>
+        ) : null
       }}
     </CartContext.Consumer>
   )
@@ -45,7 +41,7 @@ const Header = props => {
             type="button"
             className="nav-mobile-btn"
             onClick={onClickLogout}
-          >   
+          >
             <img
               src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-log-out-img.png"
               alt="nav logout"
@@ -54,6 +50,7 @@ const Header = props => {
           </button>
         </div>
 
+        {/* DESKTOP HEADER */}
         <div className="nav-bar-large-container">
           <Link to="/">
             <img
@@ -62,6 +59,7 @@ const Header = props => {
               alt="website logo"
             />
           </Link>
+
           <ul className="nav-menu">
             <li className="nav-menu-item">
               <Link to="/" className="nav-link">
@@ -82,6 +80,7 @@ const Header = props => {
               </Link>
             </li>
           </ul>
+
           <button
             type="button"
             className="logout-desktop-btn"
@@ -91,6 +90,8 @@ const Header = props => {
           </button>
         </div>
       </div>
+
+      {/* MOBILE HEADER (❌ no cart count here) */}
       <div className="nav-menu-mobile">
         <ul className="nav-menu-list-mobile">
           <li className="nav-menu-item-mobile">
@@ -112,6 +113,7 @@ const Header = props => {
               />
             </Link>
           </li>
+
           <li className="nav-menu-item-mobile">
             <Link to="/cart" className="nav-link">
               <img
@@ -119,7 +121,6 @@ const Header = props => {
                 alt="nav cart"
                 className="nav-bar-img"
               />
-              {renderCartItemsCount()}
             </Link>
           </li>
         </ul>

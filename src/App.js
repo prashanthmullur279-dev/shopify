@@ -29,14 +29,17 @@ class App extends Component {
             eachItem.id === product.id
               ? {
                   ...eachItem,
-                  quantity: eachItem.quantity + product.quantity,
+                  quantity: eachItem.quantity + 1, // ✅ FIX
                 }
               : eachItem,
           ),
         }
       }
 
-      return {cartList: [...prevState.cartList, product]}
+      // ✅ Ensure new product always starts with quantity = 1
+      return {
+        cartList: [...prevState.cartList, {...product, quantity: 1}],
+      }
     })
   }
 
